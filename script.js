@@ -71,7 +71,7 @@ function currentOptions(data) {
     imageOptions: {
       crossOrigin: "anonymous",
       margin: 8,
-      imageSize: 0.23,
+      imageSize: Number($("logoSize").value) / 100,
       hideBackgroundDots: true
     }
   };
@@ -150,6 +150,10 @@ $("qrMargin").addEventListener("input", () => {
   $("qrMarginValue").textContent = `${$("qrMargin").value} px`;
   scheduleRender();
 });
+$("logoSize").addEventListener("input", () => {
+  $("logoSizeValue").textContent = `${$("logoSize").value}%`;
+  scheduleRender();
+});
 $("logoBackdrop").addEventListener("change", async () => {
   if (originalLogoData) {
     logoData = await prepareLogo(originalLogoData, $("logoBackdrop").checked);
@@ -165,20 +169,23 @@ function prepareLogo(dataUrl, addBacking) {
       canvas.width = 512;
       canvas.height = 512;
       const ctx = canvas.getContext("2d");
-      const scale = 0.78;
-      const size = 512 * scale;
-      const x = (512 - size) / 2;
-      const y = (512 - size) / 2;
+      // Crop every uploaded logo into a clean circle.
+      const circleRadius = 250;
       if (addBacking) {
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
-        ctx.arc(256, 256, 250, 0, Math.PI * 2);
+        ctx.arc(256, 256, circleRadius, 0, Math.PI * 2);
         ctx.fill();
       }
-      const ratio = Math.min(size / img.width, size / img.height);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(256, 256, circleRadius, 0, Math.PI * 2);
+      ctx.clip();
+      const ratio = Math.max((circleRadius * 2) / img.width, (circleRadius * 2) / img.height);
       const w = img.width * ratio;
       const h = img.height * ratio;
       ctx.drawImage(img, 256 - w / 2, 256 - h / 2, w, h);
+      ctx.restore();
       resolve(canvas.toDataURL("image/png"));
     };
     img.onerror = () => resolve(dataUrl);

@@ -63,7 +63,12 @@
             <span id="logoName">Logo selected</span>
             <button type="button" class="text-button" id="removeLogo">Remove logo</button>
           </div>
-          <label class="check-row"><input type="checkbox" id="logoBackdrop" checked> Add a white space behind the logo</label>
+          <label class="check-row"><input type="checkbox" id="logoBackdrop" checked> Add a white circular background behind the logo</label>
+          <div class="margin-control logo-size-control">
+            <div class="range-heading"><label for="logoSize">Centre logo size</label><output id="logoSizeValue" for="logoSize">32%</output></div>
+            <input type="range" id="logoSize" min="20" max="40" step="1" value="32">
+            <p class="field-help">The uploaded logo is automatically cropped into a circle. Increase its size carefully and test the QR code before sharing.</p>
+          </div>
         </section>
 
         <section class="download-section mobile-download">
