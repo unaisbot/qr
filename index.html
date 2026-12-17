@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
   <title>QR Studio – QR Code Generator</title>
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
   <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
 </head>
 <body>
@@ -92,6 +92,13 @@
               <div class="color-control"><input type="color" id="background" value="#ffffff"><input type="text" id="backgroundHex" value="#ffffff" maxlength="7" aria-label="Background HEX colour"></div>
             </div>
           </div>
+          <label class="check-row transparency-row"><input type="checkbox" id="transparentBackground"> Transparent background</label>
+          <p class="field-help">Exports the QR code without a solid background colour.</p>
+          <div class="margin-control">
+            <div class="range-heading"><label for="qrMargin">QR code margin</label><output id="qrMarginValue" for="qrMargin">18 px</output></div>
+            <input type="range" id="qrMargin" min="0" max="100" step="1" value="18">
+            <p class="field-help">Adjust the clear space between the QR pattern and the outer canvas boundary.</p>
+          </div>
           <label for="dotStyle">QR pattern</label>
           <select id="dotStyle">
             <option value="square">Square</option>
@@ -124,6 +131,6 @@
     </section>
     <footer>QR Studio <span>·</span> developed by unaisbot.in</footer>
   </main>
-  <script src="./script.js?v=3"></script>
+  <script src="./script.js?v=4"></script>
 </body>
 </html>

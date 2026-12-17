@@ -54,15 +54,17 @@ function currentOptions(data) {
   const bg = $("background").value;
   const dotType = $("dotStyle").value;
   const cornerType = $("cornerStyle").value;
+  const transparent = $("transparentBackground").checked;
+  const margin = Number($("qrMargin").value);
   return {
     width: 1000,
     height: 1000,
     type: "svg",
     data,
-    margin: 18,
+    margin,
     qrOptions: { errorCorrectionLevel: "H" },
     dotsOptions: { color: fg, type: dotType },
-    backgroundOptions: { color: bg },
+    backgroundOptions: { color: transparent ? "transparent" : bg },
     cornersSquareOptions: { color: fg, type: cornerType },
     cornersDotOptions: { color: fg, type: "dot" },
     image: logoData || undefined,
@@ -143,7 +145,11 @@ function download(extension) {
 
 contentType.addEventListener("change", updateContentFields);
 mainContent.addEventListener("input", scheduleRender);
-["dotStyle", "cornerStyle"].forEach(id => $(id).addEventListener("change", scheduleRender));
+["dotStyle", "cornerStyle", "transparentBackground"].forEach(id => $(id).addEventListener("change", scheduleRender));
+$("qrMargin").addEventListener("input", () => {
+  $("qrMarginValue").textContent = `${$("qrMargin").value} px`;
+  scheduleRender();
+});
 $("logoBackdrop").addEventListener("change", async () => {
   if (originalLogoData) {
     logoData = await prepareLogo(originalLogoData, $("logoBackdrop").checked);

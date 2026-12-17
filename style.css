@@ -110,3 +110,21 @@ footer span{padding:0 5px}
 #qrPreview {
   overflow: hidden;
 }
+
+
+/* Transparency preview and QR canvas margin controls */
+.qr-stage {
+  background-color: #fff;
+  background-image: linear-gradient(45deg, #e9edf4 25%, transparent 25%),
+    linear-gradient(-45deg, #e9edf4 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e9edf4 75%),
+    linear-gradient(-45deg, transparent 75%, #e9edf4 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+}
+.margin-control { margin-top: 15px; }
+.range-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.range-heading label { margin-bottom:7px; }
+.range-heading output { color:var(--accent); font-size:11px; font-weight:700; }
+#qrMargin { width:100%; accent-color:var(--accent); cursor:pointer; }
+.transparency-row { margin-top:16px; }
